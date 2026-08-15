@@ -1,0 +1,19 @@
+{
+  "name": "וינה ובודפשט 2026 - הטיול המשפחתי",
+  "short_name": "טיול קיץ 2026",
+  "description": "אפליקציית הטיול המשפחתי וינה-בודפשט, קיץ 2026",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f2240",
+  "theme_color": "#0f2240",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
