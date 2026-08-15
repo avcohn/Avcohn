@@ -448,6 +448,72 @@
     .section-title h2 { font-size: 23px; }
     @media print { .categories { grid-template-columns: 1fr; } }
   }
+
+  /* ===== ADD MEDICATION ===== */
+  .add-med-btn {
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff; border: 0; padding: 9px 16px; border-radius: 10px;
+    font-size: 14px; font-family: 'Heebo', sans-serif; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    box-shadow: 0 8px 18px -10px rgba(163,87,108,.65); transition: .2s ease;
+  }
+  .add-med-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -10px rgba(163,87,108,.55); }
+  .add-med-btn svg { width: 16px; height: 16px; }
+
+  .custom-delete {
+    flex: 0 0 auto; width: 44px; height: 44px; border: 0; background: transparent;
+    color: var(--ink-faint); border-radius: 50%; cursor: pointer; margin: 4px 8px 4px 0;
+    display: inline-flex; align-items: center; justify-content: center; transition: .2s ease;
+  }
+  .custom-delete:hover { background: #fbeae6; color: var(--danger); }
+  .custom-delete svg { width: 17px; height: 17px; }
+  .item-row { display:flex; align-items:center; }
+  .item-row > label { flex:1; min-width:0; }
+
+  .med-modal-overlay {
+    position: fixed; inset: 0; z-index: 100; background: rgba(85,64,74,.38);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .med-modal-overlay.open { display:flex; }
+  .med-modal {
+    width: min(520px,100%); background: rgba(255,250,248,.98); border:1px solid var(--glass-border);
+    border-radius: 24px; box-shadow: 0 28px 70px -22px rgba(85,64,74,.55); padding:22px;
+  }
+  .med-modal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  .med-modal-head h3 { font-family:'Frank Ruhl Libre',serif; font-size:24px; }
+  .modal-close { width:44px; height:44px; border:0; border-radius:50%; background:var(--panel); color:var(--ink-soft); cursor:pointer; font-size:22px; }
+  .med-field label { display:block; font-weight:700; margin-bottom:7px; }
+  .med-field input {
+    width:100%; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:12px;
+    padding:13px 14px; font:500 16px 'Heebo',sans-serif;
+  }
+  .med-field input:focus { outline:none; border-color:var(--rose); box-shadow:0 0 0 3px rgba(192,121,139,.13); }
+  .category-preview { min-height:26px; margin:10px 2px 0; color:var(--ink-soft); font-size:14px; }
+  .category-preview strong { color:var(--rose-deep); }
+  .category-picker { display:none; margin-top:14px; }
+  .category-picker.show { display:block; }
+  .category-picker p { font-size:13px; color:var(--ink-soft); margin-bottom:8px; }
+  .category-chips { display:flex; flex-wrap:wrap; gap:7px; }
+  .category-chip { border:1px solid var(--line); background:#fff; color:var(--ink-soft); border-radius:999px; padding:8px 12px; font:600 13px 'Heebo',sans-serif; cursor:pointer; }
+  .category-chip.selected { color:#fff; background:var(--rose); border-color:var(--rose); }
+  .med-modal-actions { display:flex; gap:8px; justify-content:flex-start; margin-top:18px; }
+  .med-primary { border:0; border-radius:10px; padding:11px 18px; background:var(--rose-deep); color:#fff; font:700 14px 'Heebo',sans-serif; cursor:pointer; }
+  .med-primary:disabled { opacity:.45; cursor:not-allowed; }
+  .med-secondary { border:1px solid var(--line); border-radius:10px; padding:11px 16px; background:#fff; color:var(--ink-soft); font:600 14px 'Heebo',sans-serif; cursor:pointer; }
+  .toast {
+    position:fixed; z-index:120; left:50%; bottom:max(24px, env(safe-area-inset-bottom)); transform:translate(-50%,18px);
+    background:var(--ink); color:#fff; border-radius:999px; padding:11px 16px; font:600 14px 'Heebo',sans-serif;
+    box-shadow:0 14px 35px -14px rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:.25s ease;
+  }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  @media (max-width:560px) {
+    .title-actions { width:100%; flex-wrap:wrap; }
+    .title-actions > button { flex:1; justify-content:center; min-height:44px; }
+    .med-modal-overlay { align-items:flex-end; padding:0; }
+    .med-modal { width:100%; border-radius:24px 24px 0 0; padding:22px 18px calc(22px + env(safe-area-inset-bottom)); }
+  }
+
 </style>
 </head>
 <body>
@@ -512,6 +578,10 @@
   <div class="section-title">
     <h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h3"/><path d="m15 19 2 2 4-4"/></svg> מדורי אריזה</h2>
     <div class="title-actions">
+      <button class="add-med-btn" id="addMedBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        הוספת תרופה
+      </button>
       <button class="ghost-btn" id="printBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         הדפסה
@@ -530,6 +600,30 @@
   </div>
 
 </main>
+
+
+<div class="med-modal-overlay" id="medModalOverlay" aria-hidden="true">
+  <div class="med-modal" role="dialog" aria-modal="true" aria-labelledby="medModalTitle">
+    <div class="med-modal-head">
+      <h3 id="medModalTitle">הוספת תרופה</h3>
+      <button class="modal-close" id="medModalClose" type="button" aria-label="סגירה">×</button>
+    </div>
+    <div class="med-field">
+      <label for="newMedName">שם התרופה או הפריט</label>
+      <input id="newMedName" type="text" autocomplete="off" placeholder="לדוגמה: אקמול, אוטריווין, אימודיום…">
+    </div>
+    <div class="category-preview" id="categoryPreview">הקטגוריה תזוהה אוטומטית לפי השם.</div>
+    <div class="category-picker" id="categoryPicker">
+      <p>לא זיהיתי בוודאות — בחרו קטגוריה:</p>
+      <div class="category-chips" id="categoryChips"></div>
+    </div>
+    <div class="med-modal-actions">
+      <button class="med-primary" id="saveMedBtn" type="button">הוספה לרשימה</button>
+      <button class="med-secondary" id="cancelMedBtn" type="button">ביטול</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>
   <div class="sprig-divider" aria-hidden="true">
@@ -589,6 +683,7 @@ const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L
 const WARN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
 
 const STORAGE_KEY = "flightkit-medications-pink-clouds";
+const CUSTOM_STORAGE_KEY = "flightkit-custom-medications";
 
 function loadState(){
   try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
@@ -598,11 +693,56 @@ function saveState(state){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
 }
 
+function loadCustomItems(){
+  try{
+    const data = JSON.parse(localStorage.getItem(CUSTOM_STORAGE_KEY)) || [];
+    return Array.isArray(data) ? data : [];
+  }catch(e){ return []; }
+}
+function saveCustomItems(){
+  try{ localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(customItems)); }catch(e){}
+}
+let customItems = loadCustomItems();
+
+function mergeCustomItems(){
+  DATA.forEach(cat=>{ cat.items = cat.items.filter(i=>!i.custom); });
+  customItems.forEach(item=>{
+    const cat = DATA.find(c=>c.code === item.category);
+    if(cat) cat.items.push({...item, custom:true});
+  });
+}
+mergeCustomItems();
+
+const CATEGORY_RULES = [
+  { code:"E&E", words:["טיפות עיניים","משחת עיניים","מגבוני עיניים","עיניים","עין","טיפות אוזניים","טיפות אזניים","אוזניים","אזניים","אוזן","ear drops","eye drops"] },
+  { code:"RX", words:["אנטיביוטיקה","antibiotic","אוגמנטין","augmentin","מוקסיפן","moxypen","זינט","zinnat","אזניל","azenil","בטנזול","מרשם","prescription"] },
+  { code:"RSP", words:["ונטולין","ventolin","בודיקורט","budicort","משאף","אינהלציה","מי מלח","סליין","saline","תרסיס אף","תרסיס לאף","אוטריווין","otrivin","שיעול","גרון","סטרפסילס","strepsils"] },
+  { code:"DIG", words:["בטן","קיבה","שלשול","עצירות","צרבת","בחילה","הקאה","אימודיום","imodium","קלבטן","ורמוקס","vermox","גזים","עיכול"] },
+  { code:"FEV", words:["אקמול","acamol","פאראצטמול","paracetamol","נובימול","נורופן","nurofen","איבופרופן","ibuprofen","אדוויל","advil","אופטלגין","optalgin","משכך כאבים","כאב","חום"] },
+  { code:"KIT", words:["מזרק","מזרקים","כוסית","מדחום","משטח גרון","ציוד","מתאם למשאף","ספייסר","spacer"] },
+  { code:"SKN", words:["פניסטיל","fenistil","פולידין","polydine","אלכוהול","חיטוי","עור","פריחה","עקיצה","כווייה","פלסטר","פלסטרים","תחבושת","קרם","משחה"] }
+];
+
+function normalizeName(value){ return value.trim().replace(/\s+/g," ").toLowerCase(); }
+function categorizeMedication(name){
+  const n = normalizeName(name);
+  for(const rule of CATEGORY_RULES){
+    if(rule.words.some(word=>n.includes(word.toLowerCase()))) return rule.code;
+  }
+  return null;
+}
+function categoryName(code){ return DATA.find(c=>c.code===code)?.name || code; }
+function makeCustomId(code){ return `custom-${code.toLowerCase().replace(/[^a-z0-9]/g,'')}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,6)}`; }
+function itemExists(name){
+  const n=normalizeName(name);
+  return DATA.some(cat=>cat.items.some(item=>normalizeName(item.name)===n));
+}
+
 let state = loadState();
 let searchQuery = "";
 
 const totalItems = () => DATA.reduce((s,c)=>s+c.items.length,0);
-const packedItems = () => Object.values(state).filter(Boolean).length;
+const packedItems = () => DATA.reduce((sum,cat)=>sum+cat.items.filter(i=>!!state[i.id]).length,0);
 const rxTotal = () => DATA.reduce((s,c)=>s+c.items.filter(i=>i.prescription).length,0);
 
 function escapeHTML(str){
@@ -663,14 +803,17 @@ function buildDOM(){
         : (item.note ? `<span class="item-note">${escapeHTML(item.note)}</span>` : "");
 
       li.innerHTML = `
-        <label for="${item.id}">
-          <input class="check-input sr-only" type="checkbox" id="${item.id}">
-          <span class="flap" aria-hidden="true">
-            <span class="flap-face flap-front"></span>
-            <span class="flap-face flap-back">${CHECK_SVG}</span>
-          </span>
-          <span class="item-content"><span class="item-name">${escapeHTML(item.name)}</span>${noteHTML}</span>
-        </label>
+        <div class="item-row">
+          <label for="${item.id}">
+            <input class="check-input sr-only" type="checkbox" id="${item.id}">
+            <span class="flap" aria-hidden="true">
+              <span class="flap-face flap-front"></span>
+              <span class="flap-face flap-back">${CHECK_SVG}</span>
+            </span>
+            <span class="item-content"><span class="item-name">${escapeHTML(item.name)}</span>${noteHTML}</span>
+          </label>
+          ${item.custom ? `<button class="custom-delete" type="button" data-delete-custom="${item.id}" aria-label="הסרת ${escapeHTML(item.name)}" title="הסרה מהרשימה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 10v6M14 10v6"/></svg></button>` : ""}
+        </div>
       `;
       list.appendChild(li);
 
@@ -686,9 +829,14 @@ function buildDOM(){
     categories.appendChild(card);
   });
 
-  // Event delegation is attached once, here — not inside every render pass.
-  categories.addEventListener("click",(e)=>{
+  // Attach delegated actions only once, even when custom items trigger a rebuild.
+  if(!categories.dataset.actionsBound) categories.addEventListener("click",(e)=>{
     const btn = e.target.closest("button[data-action]");
+    const deleteBtn = e.target.closest("button[data-delete-custom]");
+    if(deleteBtn){
+      removeCustomMedication(deleteBtn.dataset.deleteCustom);
+      return;
+    }
     if(!btn) return;
     const cat = DATA.find(c=>c.code === btn.dataset.cat);
     const setTo = btn.dataset.action === "all";
@@ -696,6 +844,7 @@ function buildDOM(){
     saveState(state);
     applyState();
   });
+  categories.dataset.actionsBound = "1";
 
   document.getElementById("rxCount").textContent = rxTotal();
 }
@@ -815,6 +964,108 @@ function setupSearch(){
     applySearch();
   });
 }
+
+
+let selectedCategory = null;
+let toastTimer = null;
+
+function showToast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
+}
+function refreshAfterDataChange(){
+  mergeCustomItems();
+  buildDOM();
+  applyState();
+  const search=document.getElementById("searchInput");
+  if(search) search.dispatchEvent(new Event("input",{bubbles:true}));
+}
+function removeCustomMedication(id){
+  const item=customItems.find(i=>i.id===id);
+  if(!item) return;
+  customItems=customItems.filter(i=>i.id!==id);
+  delete state[id];
+  saveCustomItems();
+  saveState(state);
+  refreshAfterDataChange();
+  showToast(`${item.name} הוסר מהרשימה`);
+}
+function buildCategoryChips(){
+  const box=document.getElementById("categoryChips");
+  box.innerHTML="";
+  DATA.forEach(cat=>{
+    const btn=document.createElement("button");
+    btn.type="button"; btn.className="category-chip"; btn.dataset.code=cat.code; btn.textContent=cat.name;
+    btn.addEventListener("click",()=>{
+      selectedCategory=cat.code;
+      box.querySelectorAll(".category-chip").forEach(b=>b.classList.toggle("selected",b===btn));
+      document.getElementById("categoryPreview").innerHTML=`ייבחר המדור: <strong>${escapeHTML(cat.name)}</strong>`;
+    });
+    box.appendChild(btn);
+  });
+}
+function updateCategoryPreview(){
+  const name=document.getElementById("newMedName").value;
+  const auto= name.trim() ? categorizeMedication(name) : null;
+  const picker=document.getElementById("categoryPicker");
+  const preview=document.getElementById("categoryPreview");
+  document.querySelectorAll(".category-chip").forEach(b=>b.classList.remove("selected"));
+  if(!name.trim()){
+    selectedCategory=null; picker.classList.remove("show");
+    preview.textContent="הקטגוריה תזוהה אוטומטית לפי השם.";
+  } else if(auto){
+    selectedCategory=auto; picker.classList.remove("show");
+    preview.innerHTML=`זוהה אוטומטית: <strong>${escapeHTML(categoryName(auto))}</strong> ✓`;
+  } else {
+    selectedCategory=null; picker.classList.add("show");
+    preview.textContent="לא זיהיתי בוודאות את הקטגוריה.";
+  }
+}
+function openMedModal(){
+  selectedCategory=null;
+  document.getElementById("newMedName").value="";
+  updateCategoryPreview();
+  const overlay=document.getElementById("medModalOverlay");
+  overlay.classList.add("open"); overlay.setAttribute("aria-hidden","false");
+  setTimeout(()=>document.getElementById("newMedName").focus(),50);
+}
+function closeMedModal(){
+  const overlay=document.getElementById("medModalOverlay");
+  overlay.classList.remove("open"); overlay.setAttribute("aria-hidden","true");
+}
+function addCustomMedication(){
+  const input=document.getElementById("newMedName");
+  const name=input.value.trim().replace(/\s+/g," ");
+  if(!name){ input.focus(); return; }
+  if(itemExists(name)){ showToast("הפריט כבר נמצא ברשימה"); return; }
+  const category=selectedCategory || categorizeMedication(name);
+  if(!category){
+    document.getElementById("categoryPicker").classList.add("show");
+    document.getElementById("categoryPreview").textContent="בחרו קטגוריה לפני ההוספה.";
+    return;
+  }
+  const isRx=category==="RX";
+  const item={ id:makeCustomId(category), name, category, custom:true };
+  if(isRx){ item.prescription=true; item.note="נא לוודא שיש מרשם בתוקף"; }
+  customItems.push(item);
+  saveCustomItems();
+  refreshAfterDataChange();
+  closeMedModal();
+  showToast(`${name} נוסף ל״${categoryName(category)}״ ✓`);
+}
+
+buildCategoryChips();
+document.getElementById("addMedBtn").addEventListener("click",openMedModal);
+document.getElementById("medModalClose").addEventListener("click",closeMedModal);
+document.getElementById("cancelMedBtn").addEventListener("click",closeMedModal);
+document.getElementById("saveMedBtn").addEventListener("click",addCustomMedication);
+document.getElementById("newMedName").addEventListener("input",updateCategoryPreview);
+document.getElementById("newMedName").addEventListener("keydown",e=>{ if(e.key==="Enter") addCustomMedication(); });
+document.getElementById("medModalOverlay").addEventListener("click",e=>{ if(e.target.id==="medModalOverlay") closeMedModal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeMedModal(); });
 
 document.getElementById("resetBtn").addEventListener("click", ()=>{
   if(confirm("האם לאפס את כל הרשימה ולהתחיל מחדש?")){
