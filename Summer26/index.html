@@ -512,22 +512,6 @@ body.dark .dash-tile .dv{color:#fff}
   </div>
 </div>
 
-<!-- ══ MAP POPUP ══ -->
-<div class="popup-overlay" id="mapPopup" role="dialog" aria-modal="true" aria-labelledby="mapPopupTitle">
-  <div class="popup-box">
-    <div class="popup-header">
-      <h2 id="mapPopupTitle"><i class="ph ph-map-pin"></i> <span id="mapPopupDayLabel">מפת היום</span></h2>
-      <button class="popup-close" aria-label="סגירה" onclick="closePopup('mapPopup')"><i class="ph ph-x"></i></button>
-    </div>
-    <div class="popup-body">
-      <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);height:340px">
-        <iframe id="mapPopupFrame" src="" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-      <a id="mapPopupFullLink" href="#" target="_blank" rel="noopener" class="subtle-link-btn" style="text-decoration:none">פתחו את המפה המלאה ב-Google Maps ↗</a>
-    </div>
-  </div>
-</div>
-
 <!-- ══ DISCOUNTS POPUP ══ -->
 <div class="popup-overlay" id="discountPopup" role="dialog" aria-modal="true" aria-labelledby="discountPopupTitle">
   <div class="popup-box">
@@ -673,7 +657,6 @@ body.dark .dash-tile .dv{color:#fff}
             <button class="tool-chip" onclick="openGalleryForDay('day1')"><i class="ph ph-camera"></i> תמונות מהיום</button>
             <button class="tool-chip" onclick="findNearbyRestaurants()"><i class="ph ph-fork-knife"></i> מסעדות קרובות</button>
             <button class="tool-chip" onclick="findDayDiscounts('day1')"><i class="ph ph-percent"></i> הנחות</button>
-            <button class="tool-chip" onclick="openDayMap('day1')"><i class="ph ph-map-pin"></i> מפה</button>
             <button class="tool-chip" onclick="openItineraryEditor('day1')"><i class="ph ph-pencil-simple"></i> עריכת מסלול</button>
             <button class="tool-chip" onclick="shareDayCard('day1')"><i class="ph ph-share-network"></i> שיתוף</button>
           </div>
@@ -700,7 +683,6 @@ body.dark .dash-tile .dv{color:#fff}
             <button class="tool-chip" onclick="openGalleryForDay('day2')"><i class="ph ph-camera"></i> תמונות מהיום</button>
             <button class="tool-chip" onclick="findNearbyRestaurants()"><i class="ph ph-fork-knife"></i> מסעדות קרובות</button>
             <button class="tool-chip" onclick="findDayDiscounts('day2')"><i class="ph ph-percent"></i> הנחות</button>
-            <button class="tool-chip" onclick="openDayMap('day2')"><i class="ph ph-map-pin"></i> מפה</button>
             <button class="tool-chip" onclick="openItineraryEditor('day2')"><i class="ph ph-pencil-simple"></i> עריכת מסלול</button>
             <button class="tool-chip" onclick="shareDayCard('day2')"><i class="ph ph-share-network"></i> שיתוף</button>
           </div>
@@ -727,7 +709,6 @@ body.dark .dash-tile .dv{color:#fff}
             <button class="tool-chip" onclick="openGalleryForDay('day3')"><i class="ph ph-camera"></i> תמונות מהיום</button>
             <button class="tool-chip" onclick="findNearbyRestaurants()"><i class="ph ph-fork-knife"></i> מסעדות קרובות</button>
             <button class="tool-chip" onclick="findDayDiscounts('day3')"><i class="ph ph-percent"></i> הנחות</button>
-            <button class="tool-chip" onclick="openDayMap('day3')"><i class="ph ph-map-pin"></i> מפה</button>
             <button class="tool-chip" onclick="openItineraryEditor('day3')"><i class="ph ph-pencil-simple"></i> עריכת מסלול</button>
             <button class="tool-chip" onclick="shareDayCard('day3')"><i class="ph ph-share-network"></i> שיתוף</button>
           </div>
@@ -754,7 +735,6 @@ body.dark .dash-tile .dv{color:#fff}
             <button class="tool-chip" onclick="openGalleryForDay('day4')"><i class="ph ph-camera"></i> תמונות מהיום</button>
             <button class="tool-chip" onclick="findNearbyRestaurants()"><i class="ph ph-fork-knife"></i> מסעדות קרובות</button>
             <button class="tool-chip" onclick="findDayDiscounts('day4')"><i class="ph ph-percent"></i> הנחות</button>
-            <button class="tool-chip" onclick="openDayMap('day4')"><i class="ph ph-map-pin"></i> מפה</button>
             <button class="tool-chip" onclick="openItineraryEditor('day4')"><i class="ph ph-pencil-simple"></i> עריכת מסלול</button>
             <button class="tool-chip" onclick="shareDayCard('day4')"><i class="ph ph-share-network"></i> שיתוף</button>
           </div>
@@ -795,7 +775,6 @@ body.dark .dash-tile .dv{color:#fff}
             <button class="tool-chip" onclick="openGalleryForDay('day5')"><i class="ph ph-camera"></i> תמונות מהיום</button>
             <button class="tool-chip" onclick="findNearbyRestaurants()"><i class="ph ph-fork-knife"></i> מסעדות קרובות</button>
             <button class="tool-chip" onclick="findDayDiscounts('day5')"><i class="ph ph-percent"></i> הנחות</button>
-            <button class="tool-chip" onclick="openDayMap('day5')"><i class="ph ph-map-pin"></i> מפה</button>
             <button class="tool-chip" onclick="openItineraryEditor('day5')"><i class="ph ph-pencil-simple"></i> עריכת מסלול</button>
             <button class="tool-chip" onclick="shareDayCard('day5')"><i class="ph ph-share-network"></i> שיתוף</button>
           </div>
@@ -822,7 +801,6 @@ body.dark .dash-tile .dv{color:#fff}
             <button class="tool-chip" onclick="openGalleryForDay('day6')"><i class="ph ph-camera"></i> תמונות מהיום</button>
             <button class="tool-chip" onclick="findNearbyRestaurants()"><i class="ph ph-fork-knife"></i> מסעדות קרובות</button>
             <button class="tool-chip" onclick="findDayDiscounts('day6')"><i class="ph ph-percent"></i> הנחות</button>
-            <button class="tool-chip" onclick="openDayMap('day6')"><i class="ph ph-map-pin"></i> מפה</button>
             <button class="tool-chip" onclick="openItineraryEditor('day6')"><i class="ph ph-pencil-simple"></i> עריכת מסלול</button>
             <button class="tool-chip" onclick="shareDayCard('day6')"><i class="ph ph-share-network"></i> שיתוף</button>
           </div>
@@ -849,7 +827,6 @@ body.dark .dash-tile .dv{color:#fff}
             <button class="tool-chip" onclick="openGalleryForDay('day7')"><i class="ph ph-camera"></i> תמונות מהיום</button>
             <button class="tool-chip" onclick="findNearbyRestaurants()"><i class="ph ph-fork-knife"></i> מסעדות קרובות</button>
             <button class="tool-chip" onclick="findDayDiscounts('day7')"><i class="ph ph-percent"></i> הנחות</button>
-            <button class="tool-chip" onclick="openDayMap('day7')"><i class="ph ph-map-pin"></i> מפה</button>
             <button class="tool-chip" onclick="openItineraryEditor('day7')"><i class="ph ph-pencil-simple"></i> עריכת מסלול</button>
             <button class="tool-chip" onclick="shareDayCard('day7')"><i class="ph ph-share-network"></i> שיתוף</button>
           </div>
@@ -876,7 +853,6 @@ body.dark .dash-tile .dv{color:#fff}
             <button class="tool-chip" onclick="openGalleryForDay('day8')"><i class="ph ph-camera"></i> תמונות מהיום</button>
             <button class="tool-chip" onclick="findNearbyRestaurants()"><i class="ph ph-fork-knife"></i> מסעדות קרובות</button>
             <button class="tool-chip" onclick="findDayDiscounts('day8')"><i class="ph ph-percent"></i> הנחות</button>
-            <button class="tool-chip" onclick="openDayMap('day8')"><i class="ph ph-map-pin"></i> מפה</button>
             <button class="tool-chip" onclick="openItineraryEditor('day8')"><i class="ph ph-pencil-simple"></i> עריכת מסלול</button>
             <button class="tool-chip" onclick="shareDayCard('day8')"><i class="ph ph-share-network"></i> שיתוף</button>
           </div>
@@ -1759,22 +1735,6 @@ function findDayDiscounts(day){
     </a>`;
   document.getElementById('discountLinksList').innerHTML = (cards || '') + fallback;
   openPopup('discountPopup');
-}
-
-/* ══════════════════════════════════════
-   DAY MAP – embedded Google Maps per day, no API key needed
-══════════════════════════════════════ */
-const DAY_MAP_QUERY = {
-  day1:'Stephansplatz, Vienna', day2:'Wiener Prater, Vienna', day3:'Hofburg, Vienna',
-  day4:'Tiergarten Schönbrunn, Vienna', day5:"Fisherman's Bastion, Budapest",
-  day6:'Erzsébet tér, Budapest', day7:"St. Stephen's Basilica, Budapest", day8:'Budapest Airport'
-};
-function openDayMap(day){
-  const q = DAY_MAP_QUERY[day] || 'Vienna';
-  document.getElementById('mapPopupDayLabel').textContent = 'מפה — ' + (dayLabels[day] || day);
-  document.getElementById('mapPopupFrame').src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&output=embed';
-  document.getElementById('mapPopupFullLink').href = 'https://www.google.com/maps/search/' + encodeURIComponent(q);
-  openPopup('mapPopup');
 }
 
 /* ══════════════════════════════════════
