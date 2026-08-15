@@ -309,6 +309,53 @@ body.dark .dash-tile .dv{color:#fff}
 .more-item:active{transform:scale(.98)}
 .more-item i{font-size:20px;color:var(--gold);width:24px;text-align:center;flex-shrink:0}
 
+/* ---------- Quick-launcher: floating dock beside the content, on every screen size ---------- */
+.quick-dock{
+  display:flex;flex-direction:column;gap:9px;
+  position:fixed;top:50%;transform:translateY(-50%);
+  left:8px;
+  z-index:150;
+}
+.qd-btn{
+  direction:ltr;
+  display:flex;align-items:center;
+  width:42px;height:42px;overflow:hidden;
+  background:#fff;border:1px solid var(--border);border-radius:999px;
+  box-shadow:0 6px 18px rgba(15,34,64,.16);
+  text-decoration:none;color:var(--navy);
+  transition:width .25s cubic-bezier(.4,0,.2,1), box-shadow .25s ease, transform .2s ease, border-color .2s ease;
+  white-space:nowrap;
+}
+.qd-btn:hover,.qd-btn:focus-visible{
+  box-shadow:0 14px 28px rgba(15,34,64,.22);
+  border-color:var(--gold-light);
+  transform:translateY(-2px);
+}
+.qd-icon{
+  position:relative;flex:0 0 42px;height:42px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:19px;color:var(--gold);
+}
+.qd-icon img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.qd-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:19px}
+.qd-label{
+  direction:rtl;text-align:right;
+  font-family:'Rubik',sans-serif;font-weight:700;font-size:12.5px;color:var(--navy);
+  padding:0 14px 0 2px;
+}
+.qd-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+body.dark .qd-btn{background:var(--white);color:var(--text);border-color:var(--border)}
+body.dark .qd-label{color:var(--text)}
+
+@media(min-width:900px){
+  .quick-dock{left:max(14px, calc(50vw - 614px));gap:12px}
+  .qd-btn{width:52px;height:52px}
+  .qd-btn:hover,.qd-btn:focus-visible{width:172px}
+  .qd-icon{flex-basis:52px;height:52px;font-size:22px}
+  .qd-fallback{font-size:22px}
+  .qd-label{font-size:13.5px;padding:0 16px 0 2px}
+}
+
 @media(max-width:900px){
   html{scroll-padding-top:90px}
   .grid{grid-template-columns:1fr}
@@ -375,6 +422,21 @@ body.dark .dash-tile .dv{color:#fff}
 
 <div class="toast" id="toast" role="status" aria-live="polite"><i class="ph ph-check-circle"></i><span id="toast-msg"></span></div>
 <button class="fab" id="fab-top" title="חזרה למעלה" aria-label="חזרה למעלה" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="ph ph-arrow-up"></i></button>
+
+<div class="quick-dock" aria-label="קיצורי דרך">
+  <a class="qd-btn" href="https://drive.google.com/drive/u/1/folders/15b15MtqrbGSFqjxrhAavWluYdvImcwG6" target="_blank" rel="noopener noreferrer">
+    <span class="qd-icon"><i class="ph ph-folder-open"></i></span><span class="qd-label">מסמכים</span>
+  </a>
+  <a class="qd-btn" href="https://avcohn.github.io/Avcohn/GirlsCR/" target="_blank" rel="noopener noreferrer">
+    <span class="qd-icon"><img src="../logocr.png" alt="הקופה של אלמה ואליאנה" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="qd-fallback">💰</span></span><span class="qd-label">הקופה</span>
+  </a>
+  <a class="qd-btn" href="https://avcohn.github.io/Avcohn/Pharm/" target="_blank" rel="noopener noreferrer">
+    <span class="qd-icon"><img src="../logoep.png" alt="אלינור פארם" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="qd-fallback">💊</span></span><span class="qd-label">פארם</span>
+  </a>
+  <a class="qd-btn" href="https://avcohn.github.io/AviKlaus/" target="_blank" rel="noopener noreferrer">
+    <span class="qd-icon"><img src="../logoak.png" alt="אבי קלאוס" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="qd-fallback">🎅</span></span><span class="qd-label">אבי קלאוס</span>
+  </a>
+</div>
 
 <!-- ══ MORE SHEET ══ -->
 <div class="popup-overlay" id="morePopup" role="dialog" aria-modal="true" aria-labelledby="morePopupTitle">
@@ -1767,6 +1829,12 @@ async function fetchDayForecasts(){
         if(el) el.innerHTML = `<i class="ph ph-cloud-sun"></i><span>תחזית לא זמינה כרגע</span>`;
       });
     }
+  }
+}
+
+function updateDashRate(){
+  if(rates.EUR){
+    document.getElementById('dashRate').textContent = (1/rates.EUR).toFixed(2)+' ₪';
   }
 }
 
