@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>המסעות של משפחת כהן</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,7 @@
   --radius:26px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;}
 body{
   font-family:Heebo,sans-serif;
   background:
@@ -130,6 +131,7 @@ main{
   max-width:1180px;
   margin:50px auto 60px;
   padding:0 20px;
+  padding-bottom:120px;
 }
 .intro{text-align:center;margin-bottom:32px}
 .intro h2{font-size:2rem}
@@ -152,6 +154,16 @@ main{
   transform:translateY(-10px) scale(1.02);
   box-shadow:0 24px 60px rgba(157,110,140,.28);
 }
+.card.status-cancelled{
+  opacity:.68;
+  filter:saturate(.45);
+}
+@keyframes cardEnter{
+  from{opacity:0;transform:translateY(18px) scale(.98);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+.card.card-enter{animation:cardEnter .45s ease-out;}
+
 .cover{height:220px;overflow:hidden;position:relative}
 .cover::after{
   content:"";
@@ -160,6 +172,15 @@ main{
 }
 .cover img{width:100%;height:100%;object-fit:cover;transition:.45s}
 .card:hover .cover img{transform:scale(1.08)}
+
+.img-fallback{
+  width:100%;height:100%;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,var(--sky-purple),var(--magenta),var(--sunset-orange));
+  color:#fff;text-align:center;padding:12px;
+}
+.img-fallback .fb-emoji{font-size:2.3rem}
+.img-fallback .fb-name{font-weight:800;font-size:1.05rem;text-shadow:0 2px 8px rgba(0,0,0,.25)}
 
 .nextBadge{
   position:absolute;
@@ -182,6 +203,39 @@ main{
   0%,100%{transform:scale(1)}
   50%{transform:scale(1.06)}
 }
+
+/* Passport / travel stamps */
+.stamp{
+  --rot:-12deg;
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:3;
+  max-width:78%;
+  padding:10px 16px;
+  border:3px double currentColor;
+  border-radius:10px;
+  font-weight:900;
+  font-size:.95rem;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  opacity:.88;
+  line-height:1.35;
+  text-align:center;
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(2px);
+  transform:rotate(var(--rot));
+  pointer-events:none;
+}
+.stamp-completed{color:#2b7a4b;border-color:#2b7a4b;}
+.stamp-cancelled{color:#b23b3b;border-color:#b23b3b;--rot:-8deg;}
+.stamp-postponed{color:#a9762f;border-color:#a9762f;--rot:-10deg;}
+@keyframes stampLand{
+  0%{opacity:0;transform:scale(2.2) rotate(var(--rot));}
+  60%{opacity:1;transform:scale(.92) rotate(var(--rot));}
+  100%{opacity:.88;transform:scale(1) rotate(var(--rot));}
+}
+.stamp.stamp-animate{animation:stampLand .5s cubic-bezier(.34,1.56,.64,1);}
 
 .content{padding:22px}
 .flags{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
@@ -215,10 +269,31 @@ main{
   color:var(--muted);
   margin-top:2px;
 }
+
+.trip-status-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;
+  min-height:44px;
+  padding:12px;
+  margin-bottom:14px;
+  border:none;
+  border-radius:14px;
+  background:rgba(157,110,140,.09);
+  color:var(--sky-indigo);
+  font-family:inherit;
+  font-weight:700;
+  font-size:.92rem;
+  cursor:pointer;
+  transition:.2s;
+}
+.trip-status-btn:hover{background:rgba(157,110,140,.16)}
+.trip-status-btn:active{transform:scale(.97)}
+
 .btn{
   display:block;
   text-align:center;
   padding:15px;
+  min-height:44px;
   border-radius:999px;
   background:linear-gradient(90deg,var(--magenta),var(--sunset-orange),var(--gold));
   color:#fff;
@@ -226,6 +301,14 @@ main{
   transition:.25s;
 }
 .card:hover .btn{transform:scale(1.04)}
+.btn.btn-disabled{
+  background:rgba(140,130,152,.16);
+  color:var(--muted);
+  cursor:default;
+  box-shadow:none;
+}
+.card:hover .btn.btn-disabled{transform:none}
+
 footer{
   text-align:center;
   padding:28px;
@@ -238,46 +321,182 @@ footer{
   .heroPhoto{margin:40px auto 60px}
 }
 
-
-/* Center Quick Links */
+/* Quick links — perfect circles at every width */
 .quick-links{
-display:flex;
-justify-content:center;
-gap:36px;
-margin:-55px auto 55px;
-position:relative;
-z-index:20;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:clamp(10px,4vw,22px);
+  margin:-55px auto 55px;
+  position:relative;
+  z-index:20;
+  padding:0 14px;
 }
-.quick-btn{width:130px;height:130px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.25);transition:.3s;
-border-radius:50%;
-background:#fff;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-box-shadow:0 12px 30px rgba(0,0,0,.22);
-transition:transform .3s, box-shadow .3s;
-animation:floatBtn 5s ease-in-out infinite;
+.quick-btn{
+  width:clamp(82px,22vw,95px);
+  aspect-ratio:1/1;
+  height:auto;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+  transition:transform .3s, box-shadow .3s;
+  animation:floatBtn 5s ease-in-out infinite;
 }
 .quick-btn:nth-child(1){ animation-delay:0s; }
 .quick-btn:nth-child(2){ animation-delay:.6s; }
 .quick-btn:nth-child(3){ animation-delay:1.2s; }
 .quick-btn:hover{
-transform:translateY(-8px) scale(1.12);
-box-shadow:0 18px 40px rgba(0,0,0,.3);
-animation-play-state:paused;
+  transform:translateY(-8px) scale(1.12);
+  box-shadow:0 18px 40px rgba(0,0,0,.3);
+  animation-play-state:paused;
 }
 .quick-btn img{
-width:100%;
-height:100%;
-object-fit:cover;
-border-radius:50%;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
 }
 @keyframes floatBtn{
-0%,100%{ transform:translateY(0); }
-50%{ transform:translateY(-9px); }
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-9px); }
 }
 
+/* Floating action button */
+.fab{
+  position:fixed;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  z-index:60;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:15px 26px;
+  min-height:44px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--magenta),var(--sunset-orange),var(--gold));
+  color:#fff;
+  font-family:inherit;
+  font-weight:800;
+  font-size:.95rem;
+  box-shadow:0 12px 30px rgba(157,110,140,.4);
+  cursor:pointer;
+  transition:.2s;
+}
+.fab:active{transform:translateX(-50%) scale(.96);}
+
+/* Bottom sheets */
+.sheet-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(74,63,92,.45);
+  backdrop-filter:blur(2px);
+  z-index:100;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s;
+}
+.sheet-overlay.open{opacity:1;pointer-events:auto;}
+.sheet{
+  background:#fffdfb;
+  width:100%;
+  max-width:520px;
+  border-radius:26px 26px 0 0;
+  padding:18px 20px calc(24px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 50px rgba(74,63,92,.25);
+  transform:translateY(100%);
+  transition:transform .32s cubic-bezier(.2,.8,.3,1);
+  max-height:88vh;
+  overflow-y:auto;
+}
+.sheet-overlay.open .sheet{transform:translateY(0);}
+.sheet-handle{
+  width:44px;height:5px;border-radius:3px;
+  background:rgba(74,63,92,.2);
+  margin:0 auto 16px;
+}
+.sheet h3{
+  font-size:1.2rem;
+  text-align:center;
+  margin-bottom:18px;
+  color:var(--sky-indigo);
+}
+.sheet-option{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  min-height:44px;
+  padding:14px 16px;
+  margin-bottom:10px;
+  border:1px solid rgba(157,110,140,.18);
+  border-radius:16px;
+  background:rgba(157,110,140,.05);
+  font-family:inherit;
+  font-size:.98rem;
+  font-weight:700;
+  color:var(--navy);
+  cursor:pointer;
+  transition:.2s;
+}
+.sheet-option:hover{background:rgba(157,110,140,.12);}
+.sheet-option.danger{color:#b23b3b;}
+.sheet-close{
+  display:block;
+  width:100%;
+  min-height:44px;
+  margin-top:6px;
+  padding:10px 20px;
+  background:none;
+  border:none;
+  color:var(--muted);
+  font-family:inherit;
+  font-weight:600;
+  font-size:.95rem;
+  cursor:pointer;
+}
+.postpone-date{margin:2px 0 14px;padding:14px;border-radius:16px;background:rgba(157,110,140,.05);}
+
+.field{margin-bottom:14px;text-align:right;}
+.field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:600;}
+.field input{
+  width:100%;
+  min-height:44px;
+  padding:12px 14px;
+  border:1px solid rgba(157,110,140,.25);
+  border-radius:12px;
+  font-family:inherit;
+  font-size:1rem;
+  background:#fdf9f7;
+  color:var(--navy);
+}
+.field input:focus{outline:2px solid var(--magenta);outline-offset:1px;}
+.form-submit{
+  width:100%;
+  min-height:44px;
+  padding:15px;
+  margin-top:4px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--magenta),var(--sunset-orange),var(--gold));
+  color:#fff;
+  font-family:inherit;
+  font-weight:800;
+  font-size:1rem;
+  cursor:pointer;
+}
 </style>
 </head>
 <body>
@@ -426,79 +645,525 @@ border-radius:50%;
 <p>שלושה מסעות · אינספור זיכרונות</p>
 </div>
 
-<div class="grid">
+<div class="grid" id="tripsGrid"></div>
 
-<a class="card" href="https://avcohn.github.io/Avcohn/Summer26/" target="_blank">
-<div class="cover">
-<img src="https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=1400&q=80">
-<div class="nextBadge">🔥 הבא בתור</div>
-</div>
-<div class="content">
-<div class="flags">
-<img src="at.png" alt="Austria">
-<img src="hu.png" alt="Hungary">
-</div>
-<div class="title">וינה • בודפשט</div>
-<div class="season">☀️ קיץ 2026</div>
-<div class="countdown" data-flight="2026-08-20T06:00:00"></div>
-<div class="btn">לצפייה במסלול →</div>
-</div>
-</a>
-
-<a class="card" href="https://avcohn.github.io/Avcohn/Xmas26/" target="_blank">
-<div class="cover"><img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1400&q=80"></div>
-<div class="content">
-<div class="flags"><img src="cz.png" alt="Czechia"></div>
-<div class="title">פראג</div>
-<div class="season">🎄 כריסמס 2026</div>
-<div class="countdown" data-flight="2026-12-08T17:25:00"></div>
-<div class="btn">לצפייה במסלול →</div>
-</div>
-</a>
-
-<a class="card" href="https://avcohn.github.io/Avcohn/Passover27/" target="_blank">
-<div class="cover"><img src="https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=1400&q=80"></div>
-<div class="content">
-<div class="flags"><img src="nl.png" alt="Netherlands"></div>
-<div class="title">הולנד</div>
-<div class="season">🌷 פסח 2027</div>
-<div class="countdown" data-flight="2027-04-20T06:30:00"></div>
-<div class="btn">לצפייה במסלול →</div>
-</div>
-</a>
-
-</div>
 </main>
 <footer>❤️ משפחת כהן · 2026</footer>
 
+<button class="fab" id="addTripFab" type="button">＋ הוספת טיול חדש</button>
+
+<div class="sheet-overlay" id="statusSheetOverlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="סטטוס הטיול">
+    <div class="sheet-handle"></div>
+    <h3>⚙️ סטטוס הטיול</h3>
+    <div id="statusOptions"></div>
+    <button class="sheet-close" type="button" id="statusSheetClose">ביטול</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="addTripSheetOverlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="הוספת טיול חדש">
+    <div class="sheet-handle"></div>
+    <h3>＋ הוספת טיול חדש</h3>
+    <form id="addTripForm">
+      <div class="field">
+        <label for="tripDestination">יעד</label>
+        <input type="text" id="tripDestination" required placeholder="למשל רומא">
+      </div>
+      <div class="field">
+        <label for="tripDate">תאריך ושעת יציאה</label>
+        <input type="datetime-local" id="tripDate" required>
+      </div>
+      <div class="field">
+        <label for="tripSubtitle">שם / כותרת משנית (אופציונלי)</label>
+        <input type="text" id="tripSubtitle" placeholder="למשל קיץ 2027">
+      </div>
+      <div class="field">
+        <label for="tripUrl">קישור למסלול (אופציונלי)</label>
+        <input type="url" id="tripUrl" placeholder="https://...">
+      </div>
+      <div class="field">
+        <label for="tripImage">URL לתמונה (אופציונלי)</label>
+        <input type="url" id="tripImage" placeholder="https://...">
+      </div>
+      <button type="submit" class="form-submit">✨ צור טיול</button>
+    </form>
+    <button class="sheet-close" type="button" id="addTripSheetClose">ביטול</button>
+  </div>
+</div>
+
 <script>
+/* ---------- data ---------- */
+var STORAGE_KEY = 'cohenFamilyTripsV1';
+
+var BUILTIN_TRIPS = [
+  {
+    id:'vienna-budapest-2026',
+    title:'וינה • בודפשט',
+    subtitleBase:'☀️ קיץ 2026',
+    flags:['at.png','hu.png'],
+    flagAlts:['Austria','Hungary'],
+    image:'https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=1400&q=80',
+    url:'https://avcohn.github.io/Avcohn/Summer26/',
+    flightDate:'2026-08-20T06:00:00',
+    builtin:true
+  },
+  {
+    id:'prague-2026',
+    title:'פראג',
+    subtitleBase:'🎄 כריסמס 2026',
+    flags:['cz.png'],
+    flagAlts:['Czechia'],
+    image:'https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1400&q=80',
+    url:'https://avcohn.github.io/Avcohn/Xmas26/',
+    flightDate:'2026-12-08T17:25:00',
+    builtin:true
+  },
+  {
+    id:'netherlands-2027',
+    title:'הולנד',
+    subtitleBase:'🌷 פסח 2027',
+    flags:['nl.png'],
+    flagAlts:['Netherlands'],
+    image:'https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=1400&q=80',
+    url:'https://avcohn.github.io/Avcohn/Passover27/',
+    flightDate:'2027-04-20T06:30:00',
+    builtin:true
+  }
+];
+
+var state = { trips: [] };
+var currentStatusTripId = null;
+
+/* ---------- storage ---------- */
+function loadTrips(){
+  var data = {custom:[], statuses:{}};
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) data = JSON.parse(raw);
+  }catch(e){ console.warn('could not read saved trips', e); }
+
+  var custom = (data.custom || []).map(function(t){
+    return Object.assign({status:'active'}, t, {builtin:false});
+  });
+  var builtin = BUILTIN_TRIPS.map(function(t){
+    return Object.assign({status:'active'}, t);
+  });
+  var merged = builtin.concat(custom);
+
+  var statuses = data.statuses || {};
+  merged.forEach(function(t){
+    var s = statuses[t.id];
+    if(s){
+      if(s.status) t.status = s.status;
+      if(s.flightDate) t.flightDate = s.flightDate;
+    }
+  });
+  state.trips = merged;
+}
+
+function saveTrips(){
+  var custom = state.trips.filter(function(t){ return !t.builtin; }).map(function(t){
+    return {
+      id:t.id, title:t.title, subtitleBase:t.subtitleBase,
+      flags:t.flags || [], flagAlts:t.flagAlts || [],
+      image:t.image, url:t.url, flightDate:t.flightDate
+    };
+  });
+
+  var statuses = {};
+  state.trips.forEach(function(t){
+    if(t.builtin){
+      var original = BUILTIN_TRIPS.filter(function(b){ return b.id === t.id; })[0];
+      var entry = {};
+      if(t.status !== 'active') entry.status = t.status;
+      if(original && t.flightDate !== original.flightDate) entry.flightDate = t.flightDate;
+      if(Object.keys(entry).length) statuses[t.id] = entry;
+    } else {
+      if(t.status !== 'active') statuses[t.id] = {status:t.status};
+    }
+  });
+
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({custom:custom, statuses:statuses}));
+  }catch(e){ console.warn('could not save trips', e); }
+}
+
+/* ---------- helpers ---------- */
+function escapeHtml(str){
+  var div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function buildAutoImage(destination){
+  var q = encodeURIComponent(destination + ' sunset travel golden hour');
+  return 'https://source.unsplash.com/1600x900/?' + q;
+}
+
+function makeSheetOption(label, onClick, danger){
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'sheet-option' + (danger ? ' danger' : '');
+  btn.textContent = label;
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+
+function openSheet(el){
+  el.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(el){
+  el.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ---------- ordering / next-trip ---------- */
+function updateNextTripBadge(){
+  var now = new Date();
+  state.trips.forEach(function(t){ t.isNext = false; });
+  var candidate = null;
+  state.trips.filter(function(t){ return t.status === 'active'; }).forEach(function(t){
+    var d = new Date(t.flightDate);
+    if(d > now && (!candidate || d < new Date(candidate.flightDate))){
+      candidate = t;
+    }
+  });
+  if(candidate) candidate.isNext = true;
+}
+
+function sortTrips(){
+  function rank(t){
+    if(t.status === 'cancelled') return 3;
+    if(t.status === 'completed') return 2;
+    return 0; // active + postponed sort with actives by date
+  }
+  state.trips.sort(function(a, b){
+    var ra = rank(a), rb = rank(b);
+    if(ra !== rb) return ra - rb;
+    return new Date(a.flightDate) - new Date(b.flightDate);
+  });
+}
+
+/* ---------- status changes ---------- */
+function setTripStatus(id, status, newDateStr){
+  var trip = state.trips.filter(function(t){ return t.id === id; })[0];
+  if(!trip) return;
+  trip.justChanged = true;
+  if(status === 'postponed' && newDateStr){
+    trip.flightDate = newDateStr;
+    trip.status = 'active';
+  } else {
+    trip.status = status;
+  }
+  saveTrips();
+  updateNextTripBadge();
+  sortTrips();
+  renderTrips();
+}
+
+function confirmDeleteTrip(id){
+  if(window.confirm('למחוק את הטיול? הפעולה אינה הפיכה.')){
+    state.trips = state.trips.filter(function(t){ return t.id !== id; });
+    saveTrips();
+    updateNextTripBadge();
+    sortTrips();
+    renderTrips();
+    closeSheet(document.getElementById('statusSheetOverlay'));
+  }
+}
+
+function openStatusSheet(id){
+  currentStatusTripId = id;
+  var trip = state.trips.filter(function(t){ return t.id === id; })[0];
+  if(!trip) return;
+
+  var opts = document.getElementById('statusOptions');
+  opts.innerHTML = '';
+
+  opts.appendChild(makeSheetOption('✅ הטיול הושלם בהצלחה', function(){
+    setTripStatus(id, 'completed');
+    closeSheet(document.getElementById('statusSheetOverlay'));
+  }));
+
+  opts.appendChild(makeSheetOption('❌ הטיול בוטל', function(){
+    setTripStatus(id, 'cancelled');
+    closeSheet(document.getElementById('statusSheetOverlay'));
+  }));
+
+  var postponeWrap = document.createElement('div');
+  var postponeBtn = makeSheetOption('📅 הטיול נדחה', function(){
+    var f = postponeWrap.querySelector('.postpone-date');
+    f.style.display = (f.style.display === 'none' || !f.style.display) ? 'block' : 'none';
+  });
+  postponeWrap.appendChild(postponeBtn);
+
+  var dateForm = document.createElement('div');
+  dateForm.className = 'postpone-date';
+  dateForm.style.display = 'none';
+  dateForm.innerHTML =
+    '<div class="field"><label>תאריך חדש (אופציונלי)</label><input type="datetime-local" id="postponeDateInput"></div>' +
+    '<button type="button" class="form-submit" id="postponeConfirmBtn" style="margin-bottom:10px;">עדכן תאריך וחזרה לפעיל</button>' +
+    '<button type="button" class="sheet-option" id="postponeNoDateBtn">סמן כנדחה ללא תאריך</button>';
+  postponeWrap.appendChild(dateForm);
+  opts.appendChild(postponeWrap);
+
+  dateForm.querySelector('#postponeConfirmBtn').addEventListener('click', function(){
+    var val = dateForm.querySelector('#postponeDateInput').value;
+    if(val){
+      setTripStatus(id, 'postponed', val);
+    }
+    closeSheet(document.getElementById('statusSheetOverlay'));
+  });
+  dateForm.querySelector('#postponeNoDateBtn').addEventListener('click', function(){
+    setTripStatus(id, 'postponed');
+    closeSheet(document.getElementById('statusSheetOverlay'));
+  });
+
+  if(trip.status !== 'active'){
+    opts.appendChild(makeSheetOption('↩️ החזרת הטיול לפעיל', function(){
+      setTripStatus(id, 'active');
+      closeSheet(document.getElementById('statusSheetOverlay'));
+    }));
+  }
+
+  if(trip.builtin === false){
+    opts.appendChild(makeSheetOption('🗑️ מחיקת הטיול', function(){
+      confirmDeleteTrip(id);
+    }, true));
+  }
+
+  openSheet(document.getElementById('statusSheetOverlay'));
+}
+
+/* ---------- rendering ---------- */
+function makeStamp(type, text, animate){
+  var div = document.createElement('div');
+  div.className = 'stamp stamp-' + type + (animate ? ' stamp-animate' : '');
+  div.textContent = text;
+  return div;
+}
+
+function createTripCard(trip){
+  var article = document.createElement('article');
+  article.className = 'card' +
+    (trip.status === 'cancelled' ? ' status-cancelled' : '') +
+    (trip.justChanged ? ' card-enter' : '');
+  article.dataset.id = trip.id;
+
+  var cover = document.createElement('div');
+  cover.className = 'cover';
+
+  var img = document.createElement('img');
+  img.src = trip.image || buildAutoImage(trip.title);
+  img.alt = trip.title;
+  img.loading = 'lazy';
+
+  var fallback = document.createElement('div');
+  fallback.className = 'img-fallback';
+  fallback.innerHTML = '<span class="fb-emoji">✈️</span><span class="fb-name">' + escapeHtml(trip.title) + '</span>';
+
+  img.addEventListener('error', function(){
+    img.style.display = 'none';
+    fallback.style.display = 'flex';
+  });
+
+  cover.appendChild(img);
+  cover.appendChild(fallback);
+
+  if(trip.isNext){
+    var badge = document.createElement('div');
+    badge.className = 'nextBadge';
+    badge.textContent = '🔥 הבא בתור';
+    cover.appendChild(badge);
+  }
+
+  if(trip.status === 'completed'){
+    cover.appendChild(makeStamp('completed', '✅ הושלם בהצלחה', trip.justChanged));
+  } else if(trip.status === 'cancelled'){
+    cover.appendChild(makeStamp('cancelled', '❌ הטיול בוטל', trip.justChanged));
+  } else if(trip.status === 'postponed'){
+    cover.appendChild(makeStamp('postponed', '📅 הטיול נדחה', trip.justChanged));
+  }
+
+  article.appendChild(cover);
+
+  var content = document.createElement('div');
+  content.className = 'content';
+
+  if(trip.flags && trip.flags.length){
+    var flagsDiv = document.createElement('div');
+    flagsDiv.className = 'flags';
+    trip.flags.forEach(function(f, i){
+      var fi = document.createElement('img');
+      fi.src = f;
+      fi.alt = (trip.flagAlts && trip.flagAlts[i]) || '';
+      flagsDiv.appendChild(fi);
+    });
+    content.appendChild(flagsDiv);
+  }
+
+  var titleEl = document.createElement('div');
+  titleEl.className = 'title';
+  titleEl.textContent = trip.title;
+  content.appendChild(titleEl);
+
+  var seasonEl = document.createElement('div');
+  seasonEl.className = 'season';
+  seasonEl.textContent = trip.subtitleBase || '';
+  content.appendChild(seasonEl);
+
+  var countdownEl = document.createElement('div');
+  countdownEl.className = 'countdown';
+  countdownEl.dataset.flight = trip.flightDate;
+  countdownEl.dataset.tripId = trip.id;
+  content.appendChild(countdownEl);
+
+  var statusBtn = document.createElement('button');
+  statusBtn.type = 'button';
+  statusBtn.className = 'trip-status-btn';
+  statusBtn.textContent = '⚙️ סטטוס הטיול';
+  statusBtn.addEventListener('click', function(){ openStatusSheet(trip.id); });
+  content.appendChild(statusBtn);
+
+  if(trip.url){
+    var linkBtn = document.createElement('a');
+    linkBtn.className = 'btn';
+    linkBtn.href = trip.url;
+    linkBtn.target = '_blank';
+    linkBtn.rel = 'noopener';
+    linkBtn.textContent = 'לצפייה במסלול →';
+    content.appendChild(linkBtn);
+  } else {
+    var disabledBtn = document.createElement('div');
+    disabledBtn.className = 'btn btn-disabled';
+    disabledBtn.textContent = 'המסלול עדיין בהכנה ✨';
+    content.appendChild(disabledBtn);
+  }
+
+  article.appendChild(content);
+  trip.justChanged = false;
+  return article;
+}
+
+function renderTrips(){
+  var grid = document.getElementById('tripsGrid');
+  grid.innerHTML = '';
+  state.trips.forEach(function(trip){
+    grid.appendChild(createTripCard(trip));
+  });
+  updateCountdowns();
+}
+
+/* ---------- countdowns ---------- */
 function updateCountdowns(){
-  const now = new Date();
-  document.querySelectorAll('.countdown').forEach(el=>{
-    const target = new Date(el.dataset.flight);
-    let diff = target - now;
+  var now = new Date();
+  document.querySelectorAll('.countdown').forEach(function(el){
+    var tripId = el.dataset.tripId;
+    var trip = state.trips.filter(function(t){ return t.id === tripId; })[0];
+
+    if(trip && trip.status !== 'active'){
+      el.style.display = 'none';
+      el.innerHTML = '';
+      return;
+    }
+    el.style.display = 'flex';
+
+    var target = new Date(el.dataset.flight);
+    var diff = target - now;
 
     if(diff <= 0){
       el.innerHTML = '<div class="unit" style="min-width:auto;padding:8px 18px"><span class="num">✈️</span><span class="lbl">בדרכים!</span></div>';
       return;
     }
 
-    const day = 1000*60*60*24;
-    const days = Math.floor(diff/day);
-    diff -= days*day;
-    const hours = Math.floor(diff/(1000*60*60));
-    diff -= hours*(1000*60*60);
-    const mins = Math.floor(diff/(1000*60));
+    var day = 1000 * 60 * 60 * 24;
+    var days = Math.floor(diff / day);
+    diff -= days * day;
+    var hours = Math.floor(diff / (1000 * 60 * 60));
+    diff -= hours * (1000 * 60 * 60);
+    var mins = Math.floor(diff / (1000 * 60));
 
-    el.innerHTML = `
-      <div class="unit"><span class="num">${days}</span><span class="lbl">ימים</span></div>
-      <div class="unit"><span class="num">${hours}</span><span class="lbl">שעות</span></div>
-      <div class="unit"><span class="num">${mins}</span><span class="lbl">דקות</span></div>
-    `;
+    el.innerHTML =
+      '<div class="unit"><span class="num">' + days + '</span><span class="lbl">ימים</span></div>' +
+      '<div class="unit"><span class="num">' + hours + '</span><span class="lbl">שעות</span></div>' +
+      '<div class="unit"><span class="num">' + mins + '</span><span class="lbl">דקות</span></div>';
   });
 }
-updateCountdowns();
-setInterval(updateCountdowns, 60000);
+
+/* ---------- add trip form ---------- */
+function handleAddTripSubmit(e){
+  e.preventDefault();
+  var destination = document.getElementById('tripDestination').value.trim();
+  var dateVal = document.getElementById('tripDate').value;
+  if(!destination || !dateVal) return;
+
+  var subtitle = document.getElementById('tripSubtitle').value.trim();
+  var url = document.getElementById('tripUrl').value.trim();
+  var imageUrl = document.getElementById('tripImage').value.trim();
+
+  var slug = destination.toLowerCase().replace(/[^a-z0-9\u0590-\u05FF]+/g, '-').replace(/(^-|-$)/g, '');
+  var id = 'trip-' + (slug || 'new') + '-' + Date.now();
+
+  var trip = {
+    id: id,
+    title: destination,
+    subtitleBase: subtitle,
+    flags: [],
+    flagAlts: [],
+    image: imageUrl || buildAutoImage(destination),
+    url: url || '',
+    flightDate: dateVal,
+    builtin: false,
+    status: 'active',
+    justChanged: true
+  };
+
+  state.trips.push(trip);
+  saveTrips();
+  updateNextTripBadge();
+  sortTrips();
+  renderTrips();
+
+  document.getElementById('addTripForm').reset();
+  closeSheet(document.getElementById('addTripSheetOverlay'));
+}
+
+/* ---------- init / wiring ---------- */
+function wireStaticUI(){
+  var statusSheetOverlay = document.getElementById('statusSheetOverlay');
+  var addTripSheetOverlay = document.getElementById('addTripSheetOverlay');
+
+  document.getElementById('addTripFab').addEventListener('click', function(){
+    openSheet(addTripSheetOverlay);
+  });
+  document.getElementById('addTripSheetClose').addEventListener('click', function(){
+    closeSheet(addTripSheetOverlay);
+  });
+  document.getElementById('statusSheetClose').addEventListener('click', function(){
+    closeSheet(statusSheetOverlay);
+  });
+
+  [statusSheetOverlay, addTripSheetOverlay].forEach(function(overlay){
+    overlay.addEventListener('click', function(e){
+      if(e.target === overlay) closeSheet(overlay);
+    });
+  });
+
+  document.getElementById('addTripForm').addEventListener('submit', handleAddTripSubmit);
+}
+
+function init(){
+  loadTrips();
+  updateNextTripBadge();
+  sortTrips();
+  renderTrips();
+  wireStaticUI();
+  setInterval(updateCountdowns, 60000);
+}
+
+init();
 </script>
 
 </body>
